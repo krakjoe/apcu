@@ -41,7 +41,11 @@
 #include "php_ini.h"
 #include "ext/standard/info.h"
 #include "ext/standard/file.h"
+#if PHP_VERSION_ID >= 80700
+#include "main/flock_compat.h"
+#else
 #include "ext/standard/flock_compat.h"
+#endif
 #include "ext/standard/md5.h"
 #include "ext/standard/php_var.h"
 #if PHP_VERSION_ID >= 80000
