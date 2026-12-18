@@ -28,6 +28,12 @@
   <email>nikic@php.net</email>
   <active>yes</active>
  </lead>
+ <lead>
+  <name>Arndt Kaiser</name>
+  <user>madmajestro</user>
+  <email>madmajestro@gmail.com</email>
+  <active>yes</active>
+ </lead>
  <date>2025-12-07</date>
  <version>
   <release>5.1.29-dev</release>
