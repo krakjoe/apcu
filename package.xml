@@ -36,7 +36,7 @@
  </lead>
  <date>2026-12-20</date>
  <version>
-  <release>5.2.0</release>
+  <release>5.2.1-dev</release>
   <api>5.1.18</api>
  </version>
  <stability>
@@ -45,44 +45,7 @@
  </stability>
  <license uri="http://www.php.net/license">PHP License</license>
  <notes>
-  - Entries in the garbage collection list are now cleaned up during apcu_clear_cache().
-    Previously these entries remained untouched in the shared memory.
-  - The new configuration setting apc.expunge_threshold specifies the percentage of shared memory
-    that must be free after expired entries have been removed during the default expunge operation.
-    If not enough memory has been freed, the entire cache is discarded (expunge). This prevents the
-    default expunge operation from being called too often, thus preventing unnecessary cpu load.
-    The default value of apc.expunge_threshold is 0.5. This means that the entire cache will be
-    discarded if less than 0.5% of shared memory is free after removing all expired entries.
-    When apc.expunge_threshold is set to 100, the default expunge operation no longer attempts
-    to free memory by removing expired entries. Instead, it always discards the entire cache.
-  - The apc.smart configuration setting has been removed because it has been superseded by
-    apc.expunge_threshold, which should provide more predictable results.
-  - Fix version comparison in apc.php.
-  - Fix php_apc_finally to prevent a bailout within a php_apc_finally block from re-triggering
-    the finally block again, which can cause the PHP process to crash.
-  - Add a new GitHub workflow that automatically uploads ZIP files containing pre-built Windows
-    DLLs as assets to new releases. As a result, the installation of APCu via PIE should work
-    more reliably for Windows users starting with this release.
-  - For entries storing the data in a serialized form, the hash value of the serialized data string
-    is no longer computed, as the hash is not needed for the unserialization. This significantly
-    improves performance when saving larger objects or arrays by using a serializer (tested with
-    the PHP serializer, which is currently the default).
-  - Fix build on macOS. If pcre2 was installed via Homebrew, the header file pcre2.h wasn't found
-    during the build process.
-  - Fixed self-deadlock in APCUIterator when a stored object's __wakeup() re-enters APCu, by
-    unserializing values after the cache lock is released instead of while it is held.
-  - APCUIterator is no longer serializable, as unserialize() created it without its
-    internal state.
-
-  Internal changes:
-  - Added stress test to CI. This test will hopefully help to detect unexpected behavior
-    that can only occur when multiple processes access the cache simultaneously.
-  - Fix build against PHP 8.6. EMPTY_SWITCH_DEFAULT_CASE() was replaced by ZEND_UNREACHABLE()
-    and a fallback definition for ZEND_UNREACHABLE() has been added for PHP 7.x.
-  - The pipeline now uses php/php-windows-builder for building and testing on Windows.
-  - Fix potential compiler warnings by using proper format specifiers.
-  - Transition to actions/checkout@v6 because of the Node.js 20 deprecation.
-  - Added tests on macOS to the CI.
+  - TBD
  </notes>
  <contents>
   <dir name="/">
@@ -236,6 +199,58 @@
   <configureoption name="enable-apcu-debug" default="no" prompt="Enable internal debugging in APCu" />
  </extsrcrelease>
  <changelog>
+  <release>
+   <date>2026-12-20</date>
+   <version>
+    <release>5.2.0</release>
+    <api>5.1.18</api>
+   </version>
+   <stability>
+    <release>stable</release>
+    <api>stable</api>
+   </stability>
+   <license uri="http://www.php.net/license">PHP License</license>
+   <notes>
+    - Entries in the garbage collection list are now cleaned up during apcu_clear_cache().
+      Previously these entries remained untouched in the shared memory.
+    - The new configuration setting apc.expunge_threshold specifies the percentage of shared memory
+      that must be free after expired entries have been removed during the default expunge operation.
+      If not enough memory has been freed, the entire cache is discarded (expunge). This prevents the
+      default expunge operation from being called too often, thus preventing unnecessary cpu load.
+      The default value of apc.expunge_threshold is 0.5. This means that the entire cache will be
+      discarded if less than 0.5% of shared memory is free after removing all expired entries.
+      When apc.expunge_threshold is set to 100, the default expunge operation no longer attempts
+      to free memory by removing expired entries. Instead, it always discards the entire cache.
+    - The apc.smart configuration setting has been removed because it has been superseded by
+      apc.expunge_threshold, which should provide more predictable results.
+    - Fix version comparison in apc.php.
+    - Fix php_apc_finally to prevent a bailout within a php_apc_finally block from re-triggering
+      the finally block again, which can cause the PHP process to crash.
+    - Add a new GitHub workflow that automatically uploads ZIP files containing pre-built Windows
+      DLLs as assets to new releases. As a result, the installation of APCu via PIE should work
+      more reliably for Windows users starting with this release.
+    - For entries storing the data in a serialized form, the hash value of the serialized data string
+      is no longer computed, as the hash is not needed for the unserialization. This significantly
+      improves performance when saving larger objects or arrays by using a serializer (tested with
+      the PHP serializer, which is currently the default).
+    - Fix build on macOS. If pcre2 was installed via Homebrew, the header file pcre2.h wasn't found
+      during the build process.
+    - Fixed self-deadlock in APCUIterator when a stored object's __wakeup() re-enters APCu, by
+      unserializing values after the cache lock is released instead of while it is held.
+    - APCUIterator is no longer serializable, as unserialize() created it without its
+      internal state.
+
+    Internal changes:
+    - Added stress test to CI. This test will hopefully help to detect unexpected behavior
+      that can only occur when multiple processes access the cache simultaneously.
+    - Fix build against PHP 8.6. EMPTY_SWITCH_DEFAULT_CASE() was replaced by ZEND_UNREACHABLE()
+      and a fallback definition for ZEND_UNREACHABLE() has been added for PHP 7.x.
+    - The pipeline now uses php/php-windows-builder for building and testing on Windows.
+    - Fix potential compiler warnings by using proper format specifiers.
+    - Transition to actions/checkout@v6 because of the Node.js 20 deprecation.
+    - Added tests on macOS to the CI.
+   </notes>
+  </release>
   <release>
    <date>2025-12-07</date>
    <version>
