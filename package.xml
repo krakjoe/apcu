@@ -34,9 +34,9 @@
   <email>madmajestro@gmail.com</email>
   <active>yes</active>
  </lead>
- <date>2025-12-07</date>
+ <date>2026-12-20</date>
  <version>
-  <release>5.1.29-dev</release>
+  <release>5.2.0</release>
   <api>5.1.18</api>
  </version>
  <stability>
@@ -47,10 +47,10 @@
  <notes>
   - Entries in the garbage collection list are now cleaned up during apcu_clear_cache().
     Previously these entries remained untouched in the shared memory.
-  - The apc.expunge_threshold specifies the percentage of shared memory that must be free
-    after expired entries have been removed during the default expunge operation. If not enough
-    memory has been freed, the entire cache is discarded (expunge). This prevents the default
-    expunge operation from being called too often, thus preventing unnecessary cpu load.
+  - The new configuration setting apc.expunge_threshold specifies the percentage of shared memory
+    that must be free after expired entries have been removed during the default expunge operation.
+    If not enough memory has been freed, the entire cache is discarded (expunge). This prevents the
+    default expunge operation from being called too often, thus preventing unnecessary cpu load.
     The default value of apc.expunge_threshold is 0.5. This means that the entire cache will be
     discarded if less than 0.5% of shared memory is free after removing all expired entries.
     When apc.expunge_threshold is set to 100, the default expunge operation no longer attempts
