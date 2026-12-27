@@ -45,7 +45,9 @@
  </stability>
  <license uri="http://www.php.net/license">PHP License</license>
  <notes>
-  - TBD
+  - Fix APCUIterator on the deleted list (APC_LIST_DELETED): the iteration never ended once the
+    first chunk had been returned, the first entry of the list was always skipped and, with a
+    search filter, entries could be returned more than once.
  </notes>
  <contents>
   <dir name="/">
@@ -125,6 +127,7 @@
     <file name="iterator_011.phpt" role="test" />
     <file name="iterator_012.phpt" role="test" />
     <file name="iterator_013.phpt" role="test" />
+    <file name="iterator_014.phpt" role="test" />
     <file name="not_enough_shm.phpt" role="test" />
     <file name="server_test.inc" role="test" />
     <file name="skipif.inc" role="test" />
