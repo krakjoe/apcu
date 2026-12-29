@@ -51,10 +51,16 @@ static apc_iterator_item_t* apc_iterator_item_ctor(
 	HashTable *ht;
 	apc_iterator_item_t *item = ecalloc(1, sizeof(apc_iterator_item_t));
 
+	item->key = zend_string_dup(&entry->key, 0);
+#if PHP_VERSION_ID >= 70300
+	if (iterator->format == APC_ITER_NONE) {
+		ZVAL_EMPTY_ARRAY(&item->value);
+		return item;
+	}
+#endif
+
 	array_init(&item->value);
 	ht = Z_ARRVAL(item->value);
-
-	item->key = zend_string_dup(&entry->key, 0);
 
 	if (APC_ITER_TYPE & iterator->format) {
 		ZVAL_STR_COPY(&zv, apc_str_user);
