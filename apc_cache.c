@@ -1056,7 +1056,7 @@ static inline void array_add_double(zval *array, zend_string *key, double dval) 
 static zval apc_cache_link_info(apc_cache_t *cache, apc_cache_entry_t *p)
 {
 	zval link, zv;
-	array_init(&link);
+	array_init_size(&link, 9);
 
 	ZVAL_STR(&zv, zend_string_dup(&p->key, 0));
 	zend_hash_add_new(Z_ARRVAL(link), apc_str_info, &zv);
@@ -1114,7 +1114,7 @@ PHP_APCU_API zend_bool apc_cache_info(zval *info, apc_cache_t *cache, zend_bool 
 			size_t i;
 
 			/* For each hashtable slot */
-			array_init(&list);
+			array_init_size(&list, cache->header->nentries);
 			array_init(&slots);
 
 			for (i = 0; i < cache->nslots; i++) {
