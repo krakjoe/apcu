@@ -869,12 +869,21 @@ PHP_APCU_API zend_bool apc_cache_fetch(apc_cache_t* cache, zend_string *key, tim
 		return 0;
 	}
 
-	entry = apc_cache_rlocked_find_incref(cache, key, t);
-	apc_cache_runlock(cache);
-
+	entry = apc_cache_rlocked_find(cache, key, t);
 	if (!entry) {
+		apc_cache_runlock(cache);
 		return 0;
 	}
+
+	/* These values fit in the zval and need no allocation or unserialization. */
+	if (Z_TYPE(entry->val) < IS_STRING) {
+		ZVAL_COPY_VALUE(dst, &entry->val);
+		apc_cache_runlock(cache);
+		return 1;
+	}
+
+	apc_cache_entry_incref(cache, entry);
+	apc_cache_runlock(cache);
 
 	php_apc_try {
 		retval = apc_cache_entry_fetch_zval(cache, entry, dst);
