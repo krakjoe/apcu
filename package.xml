@@ -45,7 +45,11 @@
  </stability>
  <license uri="http://www.php.net/license">PHP License</license>
  <notes>
-  - TBD
+  - Fix handling of iterator position in apcu_delete(). If apcu_delete() was used with an iterator,
+    it always started operation by fetching the next chunk of entries, instead of starting the
+    deletion at the iterator's current position. If a chunk had already been fetched, this resulted
+    in no entries from that chunk being deleted. This could happen, for example, if the iterator
+    was reset using rewind() or passed to apcu_delete() after retrieving some entries.
  </notes>
  <contents>
   <dir name="/">
@@ -125,6 +129,7 @@
     <file name="iterator_011.phpt" role="test" />
     <file name="iterator_012.phpt" role="test" />
     <file name="iterator_013.phpt" role="test" />
+    <file name="iterator_014.phpt" role="test" />
     <file name="not_enough_shm.phpt" role="test" />
     <file name="server_test.inc" role="test" />
     <file name="skipif.inc" role="test" />
