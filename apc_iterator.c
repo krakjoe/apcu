@@ -610,13 +610,12 @@ int apc_iterator_delete(zval *zobj) {
 		return 0;
 	}
 
-	while (iterator->fetch(iterator)) {
+	do {
 		while (iterator->stack_idx < apc_stack_size(iterator->stack)) {
 			item = apc_stack_get(iterator->stack, iterator->stack_idx++);
-			apc_cache_delete(
-				apc_user_cache, item->key);
+			apc_cache_delete(apc_user_cache, item->key);
 		}
-	}
+	} while (iterator->fetch(iterator));
 
 	return 1;
 }
