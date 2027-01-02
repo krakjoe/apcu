@@ -29,8 +29,10 @@
 	X(mem_size) \
 	X(mtime) \
 	X(num_hits) \
+	X(offset) \
 	X(ref_count) \
 	X(refs) \
+	X(size) \
 	X(ttl) \
 	X(type) \
 	X(user) \

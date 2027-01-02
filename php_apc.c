@@ -423,11 +423,13 @@ PHP_FUNCTION(apcu_sma_info)
 	zval list;
 	array_init(&list);
 	for (p = info->list; p != NULL; p = p->next) {
-		zval link;
+		zval link, zv;
 
 		array_init(&link);
-		add_assoc_long(&link, "size", p->size);
-		add_assoc_long(&link, "offset", p->offset);
+		ZVAL_LONG(&zv, p->size);
+		zend_hash_add_new(Z_ARRVAL(link), apc_str_size, &zv);
+		ZVAL_LONG(&zv, p->offset);
+		zend_hash_add_new(Z_ARRVAL(link), apc_str_offset, &zv);
 		add_next_index_zval(&list, &link);
 	}
 
